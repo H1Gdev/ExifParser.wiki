@@ -1,3 +1,5 @@
-# JPEG
+# JPEG(Joint Photographic Experts Group)
 
-# TIFF
+# TIFF(Tagged Image File Format)
+
+# ISOBMFF(ISO Base Media File Format)
