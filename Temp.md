@@ -1,7 +1,7 @@
 ```cs
-static double FixedPointNumberToDouble(int value, int decimalBits)
+static double FixedPointNumberToDouble(int data, int decimalBits)
 {
-    var dest = (double)(value >> decimalBits);
+    var value = (double)(data >> decimalBits);
 
     var mask = 0x1 << decimalBits;
     var digit = 1.0;
@@ -9,10 +9,10 @@ static double FixedPointNumberToDouble(int value, int decimalBits)
     {
         mask >>= 1;
         digit /= 2.0;
-        if ((value & mask) != 0x0)
-            dest += digit;
+        if ((data & mask) != 0x0)
+            value += digit;
     }
-    return dest;
+    return value;
 }
 
 var data = 0x104C;
