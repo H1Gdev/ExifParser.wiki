@@ -12,6 +12,7 @@ static double FixedPointNumberToDouble(uint data, int decimalBits)
         if ((data & mask) != 0x0)
             value += digit;
     }
+
     return value;
 }
 
@@ -31,7 +32,31 @@ static double FixedPointNumberToDouble(int data, int decimalBits)
     }
     if (data < 0)
         value *= -1;
+
     return value;
+}
+```
+
+```cs
+static uint DoubleToFixedPointNumber(double value, int decimalBits)
+{
+    var abs = Math.Abs(value);
+    var data = (uint)abs << decimalBits;
+    var decimalValue = abs % 1.0;
+
+    var mask = (uint)(0x1 << decimalBits);
+    for (var i = 0; i < decimalBits; ++i)
+    {
+        mask >>= 1;
+        decimalValue *= 2.0;
+        if (decimalValue >= 1.0)
+            data |= mask;
+        decimalValue %= 1;
+    }
+    if (value < 0.0)
+        data = ~data + 1;
+
+    return data;
 }
 ```
 
