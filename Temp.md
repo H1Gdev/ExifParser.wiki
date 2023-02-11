@@ -36,6 +36,9 @@ static double FixedPointNumberToDouble(int data, int decimalBits)
 ```
 
 ```cs
-var data = 0x104CU;
+var data = BinaryPrimitives.ReadInt16BigEndian(new byte[] { 0x10, 0x4C });
 var value = FixedPointNumberToDouble(data, 8); // 16.296875
+
+var data = BinaryPrimitives.ReadInt16BigEndian(new byte[] { 0xF3, 0xB4 });
+var value = FixedPointNumberToDouble(data, 8); // -12.296875
 ```
