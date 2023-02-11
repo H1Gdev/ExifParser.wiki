@@ -20,7 +20,7 @@ static double FixedPointNumberToDouble(int data, int decimalBits)
     var abs = Math.Abs(data);
     var value = (double)(abs >> decimalBits);
 
-    var mask = (uint)(0x1 << decimalBits);
+    var mask = 0x1 << decimalBits;
     var digit = 1.0;
     for (var i = 0; i < decimalBits; ++i)
     {
